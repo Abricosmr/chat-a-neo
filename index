@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Neo Messenger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #00ff41;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body.light-theme {
+            background: #f5f5f5;
+            color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body.neo-dark-theme {
+            background: #000;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .login-container {
+            background: #111;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .light-theme .login-container {
+            background: white;
+            border: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .login-container {
+            background: #000;
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .light-theme .login-input {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        
+        .neo-dark-theme .login-input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .light-theme .login-btn {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .login-btn {
+            background: #00ff41;
+            color: black;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: #0088cc;
+            border: 1px solid #0088cc;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 5px;
+            font-family: inherit;
+        }
+        
+        .light-theme .register-btn {
+            color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .neo-dark-theme .register-btn {
+            color: #00ff41;
+            border-color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .app {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 350px;
+            background: #111;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .light-theme .sidebar {
+            background: white;
+            border-right: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .sidebar {
+            background: #000;
+            border-right: 1px solid #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .user-info {
+            padding: 20px;
+            background: #000;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .light-theme .user-info {
+            background: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .user-info {
+            background: #000;
+            border-bottom: 1px solid #00ff41;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #0088cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .light-theme .user-avatar {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .user-avatar {
+            background: #00ff41;
+            color: black;
+        }
+        
+        .chats-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .chat-item {
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        
+        .light-theme .chat-item {
+            background: #f8f9fa;
+        }
+        
+        .neo-dark-theme .chat-item {
+            background: #111;
+            border: 1px solid #00ff41;
+        }
+        
+        .chat-item:hover {
+            background: #252525;
+        }
+        
+        .light-theme .chat-item:hover {
+            background: #e9ecef;
+        }
+        
+        .neo-dark-theme .chat-item:hover {
+            background: #1a1a1a;
+            box-shadow: 0 0 10px #00ff41;
+        }
+        
+        .chat-item.active {
+            background: #0088cc;
+        }
+        
+        .light-theme .chat-item.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .neo-dark-theme .chat-item.active {
+            background: #00ff41;
+            color: black;
+        }
+        
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .light-theme .chat-avatar {
+            background: #dee2e6;
+            color: #333;
+        }
+        
+        .chat-info {
+            flex: 1;
+        }
+        
+        .chat-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .chat-last-message {
+            color: #888;
+            font-size: 12px;
+        }
+        
+        .light-theme .chat-last-message {
+            color: #6c757d;
+        }
+        
+        .create-chat-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #0088cc;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .light-theme .create-chat-btn {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .create-chat-btn {
+            background: #00ff41;
+            color: black;
+        }
+        
+        .neo-dark-theme .create-chat-btn:hover {
+            box-shadow: 0 0 15px #00ff41;
+            transform: scale(1.1);
+        }
+        
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            background: #000;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .light-theme .chat-header {
+            background: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .chat-header {
+            background: #000;
+            border-bottom: 1px solid #00ff41;
+        }
+        
+        .chat-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .chat-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .light-theme .icon-btn {
+            color: #6c757d;
+        }
+        
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #0a0a0a;
+        }
+        
+        .light-theme .messages {
+            background: white;
+        }
+        
+        .neo-dark-theme .messages {
+            background: #000;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .message {
+            margin: 10px 0;
+            max-width: 70%;
+        }
+        
+        .message.own {
+            margin-left: auto;
+        }
+        
+        .message-content {
+            background: #222;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .light-theme .message-content {
+            background: #e9ecef;
+        }
+        
+        .neo-dark-theme .message-content {
+            background: #111;
+            border: 1px solid #00ff41;
+        }
+        
+        .message.own .message-content {
+            background: #0088cc;
+        }
+        
+        .light-theme .message.own .message-content {
+            background: #667eea;
+            color: white;
+        }
+        
+        .neo-dark-theme .message.own .message-content {
+            background: #00ff41;
+            color: black;
+        }
+        
+        .message-system {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        
+        .light-theme .message-system {
+            color: #6c757d;
+        }
+        
+        .input-area {
+            padding: 20px;
+            background: #111;
+            border-top: 1px solid #333;
+        }
+        
+        .light-theme .input-area {
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .input-area {
+            background: #000;
+            border-top: 1px solid #00ff41;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 12px 20px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 25px;
+            color: white;
+            font-family: inherit;
+        }
+        
+        .light-theme .message-input {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        
+        .neo-dark-theme .message-input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .send-btn {
+            padding: 12px 24px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .light-theme .send-btn {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .send-btn {
+            background: #00ff41;
+            color: black;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .settings-menu {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 400px;
+            height: 100vh;
+            background: #111;
+            transition: left 0.3s;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .light-theme .settings-menu {
+            background: white;
+        }
+        
+        .neo-dark-theme .settings-menu {
+            background: #000;
+            border-right: 1px solid #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .settings-menu.open {
+            left: 0;
+        }
+        
+        .settings-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 999;
+        }
+        
+        .settings-overlay.open {
+            display: block;
+        }
+        
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #0088cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 20px auto;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .light-theme .avatar-preview {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .avatar-preview {
+            background: #00ff41;
+            color: black;
+        }
+        
+        .settings-input {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            margin: 8px 0;
+            font-family: inherit;
+        }
+        
+        .light-theme .settings-input {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        
+        .neo-dark-theme .settings-input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .theme-options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .theme-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #333;
+            background: #000;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+        }
+        
+        .light-theme .theme-btn {
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+        }
+        
+        .theme-btn.active {
+            background: #0088cc;
+            border-color: #0088cc;
+        }
+        
+        .light-theme .theme-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .neo-dark-theme .theme-btn.active {
+            background: #00ff41;
+            color: black;
+            font-weight: bold;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: #111;
+            border-radius: 15px;
+            border: 1px solid #333;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .light-theme .modal {
+            background: white;
+            border: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .modal {
+            background: #000;
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .light-theme .modal-header {
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .neo-dark-theme .modal-header {
+            border-bottom: 1px solid #00ff41;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            margin: 10px 0;
+            font-family: inherit;
+        }
+        
+        .light-theme .modal-input {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        
+        .neo-dark-theme .modal-input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-family: inherit;
+        }
+        
+        .light-theme .modal-btn {
+            background: #667eea;
+        }
+        
+        .neo-dark-theme .modal-btn {
+            background: #00ff41;
+            color: black;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .contact-item {
+            padding: 12px;
+            border-bottom: 1px solid #222;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .light-theme .contact-item {
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .neo-dark-theme .contact-item {
+            border-bottom: 1px solid #00ff41;
+        }
+        
+        .contact-item:hover {
+            background: #1a1a1a;
+        }
+        
+        .light-theme .contact-item:hover {
+            background: #f8f9fa;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #333;
+            border-radius: 3px;
+        }
+
+        .light-theme .checkbox {
+            border: 2px solid #ddd;
+        }
+
+        .checkbox.checked {
+            background: #0088cc;
+            border-color: #0088cc;
+        }
+
+        .light-theme .checkbox.checked {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .avatar-upload-btn {
+            background: #0088cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: inherit;
+        }
+
+        .light-theme .avatar-upload-btn {
+            background: #667eea;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            margin: 10px 0;
+        }
+
+        .neo-bot-message {
+            color: #00ff41 !important;
+            font-family: 'Courier New', monospace !important;
+            border-left: 3px solid #00ff41;
+            padding-left: 10px;
+        }
+
+        .support-bot-message {
+            color: #9b59b6 !important;
+            border-left: 3px solid #9b59b6;
+            padding-left: 10px;
+        }
+
+        .command-help {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 12px;
+            border-left: 3px solid #00ff41;
+        }
+    </style>
+</head>
+<body class="neo-dark-theme">
+    <!-- Логин -->
+    <div id="loginPage">
+        <div class="login-container">
+            <h1 style="margin-bottom: 30px; color: #0088cc; font-family: 'Courier New', monospace;">NEO MESSENGER</h1>
+            <input type="text" id="loginInput" class="login-input" placeholder="Логин" autocomplete="off">
+            <input type="password" id="passwordInput" class="login-input" placeholder="Пароль" autocomplete="off">
+            <button class="login-btn" onclick="login()">ВОЙТИ</button>
+            <button class="register-btn" onclick="showRegister()">СОЗДАТЬ АККАУНТ</button>
+            
+            <div style="margin-top: 20px;">
+                <div class="theme-options">
+                    <div class="theme-btn" onclick="setTheme('dark')">ТЁМНАЯ</div>
+                    <div class="theme-btn" onclick="setTheme('light')">СВЕТЛАЯ</div>
+                    <div class="theme-btn active" onclick="setTheme('neo-dark')">NEO ТЁМНАЯ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Регистрация -->
+    <div id="registerPage" class="hidden">
+        <div class="login-container">
+            <h1 style="margin-bottom: 30px; color: #0088cc; font-family: 'Courier New', monospace;">СОЗДАТЬ АККАУНТ</h1>
+            <input type="text" id="regNameInput" class="login-input" placeholder="Ваше имя" autocomplete="off">
+            <input type="text" id="regLoginInput" class="login-input" placeholder="Логин" autocomplete="off">
+            <input type="password" id="regPasswordInput" class="login-input" placeholder="Пароль" autocomplete="off">
+            
+            <div style="margin: 15px 0;">
+                <input type="password" id="moderatorKeyInput" class="login-input" placeholder="Ключ модератора (опционально)">
+                <div style="color: #888; font-size: 12px; text-align: left; margin-top: 5px;">
+                    Только для получения прав модератора
+                </div>
+            </div>
+            
+            <button class="login-btn" onclick="register()">СОЗДАТЬ АККАУНТ</button>
+            <button class="register-btn" onclick="showLogin()">← НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div id="mainPage" class="hidden">
+        <div class="app">
+            <!-- Сайдбар -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: bold;" id="userName">User</div>
+                        <div style="color: #888; font-size: 14px;">
+                            <span id="userRole">пользователь</span>
+                        </div>
+                    </div>
+                    <button class="icon-btn" onclick="toggleSettings()">☰</button>
+                </div>
+                
+                <!-- Поиск -->
+                <div style="padding: 15px;">
+                    <input type="text" class="search-input" id="searchContacts" placeholder="Поиск пользователей..." oninput="searchContacts()">
+                </div>
+                
+                <div class="chats-list" id="chatsList">
+                    <!-- Чаты загружаются здесь -->
+                </div>
+                
+                <button class="create-chat-btn" onclick="showCreateChatModal()">✏️</button>
+            </div>
+
+            <!-- Область чата -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-title" id="chatTitle">ВЫБЕРИТЕ ЧАТ</div>
+                    <div class="chat-actions">
+                        <button class="icon-btn" onclick="showChatInfo()">ℹ️</button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messagesContainer">
+                    <div class="message-system">ВЫБЕРИТЕ ЧАТ ДЛЯ НАЧАЛА ОБЩЕНИЯ</div>
+                </div>
+
+                <div class="input-area">
+                    <div class="input-row">
+                        <input type="text" class="message-input" id="messageInput" placeholder="Введите сообщение..." disabled>
+                        <button class="send-btn" onclick="sendMessage()" id="sendBtn" disabled>ОТПРАВИТЬ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Меню настроек -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="toggleSettings()"></div>
+    <div class="settings-menu" id="settingsMenu">
+        <div style="text-align: right; margin-bottom: 20px;">
+            <button class="icon-btn" onclick="toggleSettings()">✕</button>
+        </div>
+        
+        <div class="avatar-preview" id="settingsAvatar">U</div>
+        
+        <h3 style="text-align: center; margin-bottom: 20px;" id="settingsUserName">USER</h3>
+        
+        <!-- Загрузка аватара -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <input type="file" id="avatarUpload" class="file-input" accept="image/*" onchange="uploadAvatar()">
+            <button class="avatar-upload-btn" onclick="document.getElementById('avatarUpload').click()">
+                📁 ЗАГРУЗИТЬ АВАТАР
+            </button>
+            <button class="avatar-upload-btn" onclick="generateRandomAvatar()">
+                🎲 СЛУЧАЙНЫЙ АВАТАР
+            </button>
+        </div>
+        
+        <!-- Смена темы -->
+        <div style="margin-bottom: 20px;">
+            <div style="font-weight: bold; margin-bottom: 10px;">ТЕМА ОФОРМЛЕНИЯ:</div>
+            <div class="theme-options">
+                <div class="theme-btn" onclick="changeTheme('dark')">ТЁМНАЯ</div>
+                <div class="theme-btn" onclick="changeTheme('light')">СВЕТЛАЯ</div>
+                <div class="theme-btn active" onclick="changeTheme('neo-dark')">NEO ТЁМНАЯ</div>
+            </div>
+        </div>
+        
+        <input type="text" class="settings-input" id="settingsNameInput" placeholder="ИМЯ">
+        <input type="text" class="settings-input" id="settingsUsernameInput" placeholder="ЛОГИН">
+        <input type="password" class="settings-input" id="settingsPasswordInput" placeholder="НОВЫЙ ПАРОЛЬ">
+        
+        <button class="login-btn" onclick="saveSettings()" style="margin: 10px 0;">СОХРАНИТЬ</button>
+        
+        <!-- Панель модератора -->
+        <div id="moderatorPanel" class="hidden">
+            <div style="font-weight: bold; margin-bottom: 10px; color: #9b59b6;">⚡ ПАНЕЛЬ МОДЕРАТОРА</div>
+            <button class="modal-btn" onclick="showReports()" style="background: #9b59b6;">📋 ЖАЛОБЫ</button>
+            <button class="modal-btn" onclick="showUsersManagement()" style="background: #e74c3c;">👥 УПРАВЛЕНИЕ</button>
+        </div>
+        
+        <button class="login-btn" onclick="logout()" style="background: #e74c3c; margin-top: 20px;">ВЫЙТИ</button>
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="modal-overlay" id="createChatModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="chat-title">СОЗДАТЬ ЧАТ</div>
+                <button class="icon-btn" onclick="hideModal('createChatModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <button class="modal-btn" onclick="showCreatePrivateChat()">👤 ЛИЧНЫЙ ЧАТ</button>
+                <button class="modal-btn" onclick="showCreateGroup()">👥 ГРУППА</button>
+                <button class="modal-btn" onclick="showCreateChannel()">📢 КАНАЛ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания личного чата -->
+    <div class="modal-overlay" id="privateChatModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="chat-title">НОВЫЙ ЛИЧНЫЙ ЧАТ</div>
+                <button class="icon-btn" onclick="hideModal('privateChatModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="searchUserInput" placeholder="Поиск по логину или имени" oninput="searchUsers()">
+                <div id="userSearchResults" style="max-height: 300px; overflow-y: auto;">
+                    <!-- Результаты поиска -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания группы -->
+    <div class="modal-overlay" id="createGroupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="chat-title">СОЗДАТЬ ГРУППУ</div>
+                <button class="icon-btn" onclick="hideModal('createGroupModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="groupNameInput" placeholder="Название группы">
+                <input type="text" class="modal-input" id="groupUsernameInput" placeholder="Юзернейм группы (опционально)">
+                
+                <div style="margin: 20px 0;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">ДОБАВИТЬ УЧАСТНИКОВ:</div>
+                    <input type="text" class="modal-input" id="groupSearchInput" placeholder="Поиск пользователей" oninput="searchUsersForGroup()">
+                    <div id="groupUserList" style="max-height: 200px; overflow-y: auto;">
+                        <!-- Список пользователей для группы -->
+                    </div>
+                </div>
+                
+                <button class="modal-btn" onclick="createGroup()">СОЗДАТЬ ГРУППУ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания канала -->
+    <div class="modal-overlay" id="createChannelModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="chat-title">СОЗДАТЬ КАНАЛ</div>
+                <button class="icon-btn" onclick="hideModal('createChannelModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="channelNameInput" placeholder="Название канала">
+                <input type="text" class="modal-input" id="channelUsernameInput" placeholder="Юзернейм канала">
+                <textarea class="modal-input" id="channelDescriptionInput" placeholder="Описание канала" style="height: 80px; resize: none;"></textarea>
+                <button class="modal-btn" onclick="createChannel()">СОЗДАТЬ КАНАЛ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ДАННЫЕ
+        let currentUser = null;
+        let currentChat = null;
+        let selectedUsers = [];
+        let currentTheme = 'neo-dark';
+        const MODERATOR_KEY = "moder2024";
+        const ADMIN_KEY = "admin2024";
+        let clearUsed = false;
+
+        // БАЗА ДАННЫХ
+        let appData = {
+            users: [
+                { 
+                    id: 'admin', 
+                    username: 'admin', 
+                    password: 'admin123', 
+                    name: 'Администратор', 
+                    avatar: '👑',
+                    avatarImage: null,
+                    role: 'admin'
+                },
+                { 
+                    id: 'moder', 
+                    username: 'moder', 
+                    password: 'moder123', 
+                    name: 'Модератор', 
+                    avatar: '⚡',
+                    avatarImage: null,
+                    role: 'moderator'
+                }
+            ],
+            chats: [
+                { 
+                    id: 'global', 
+                    name: 'Общий чат', 
+                    type: 'group', 
+                    participants: ['admin', 'moder'], 
+                    avatar: '🌍',
+                    isPublic: true
+                },
+                { 
+                    id: 'support', 
+                    name: 'Поддержка', 
+                    type: 'bot', 
+                    participants: ['admin', 'moder'], 
+                    avatar: '🛠️',
+                    botType: 'support'
+                },
+                { 
+                    id: 'neo', 
+                    name: 'Neo Bot', 
+                    type: 'bot', 
+                    participants: [], 
+                    avatar: '🤖',
+                    botType: 'neo'
+                }
+            ],
+            messages: {
+                'global': [
+                    { id: '1', sender: 'system', text: 'Добро пожаловать в общий чат!', timestamp: new Date().toLocaleTimeString() }
+                ],
+                'support': [
+                    { id: '1', sender: 'bot', text: 'Добро пожаловать в поддержку! Доступные команды:\n/help - показать команды\n/clear - сбросить данные (1 раз)', timestamp: new Date().toLocaleTimeString(), botType: 'support' }
+                ],
+                'neo': [
+                    { id: '1', sender: 'bot', text: 'Neo Bot активирован. Отслеживаю вашу активность...', timestamp: new Date().toLocaleTimeString(), botType: 'neo' }
+                ]
+            },
+            reports: []
+        };
+
+        // ЗАГРУЗКА ДАННЫХ
+        function loadData() {
+            const saved = localStorage.getItem('neomessenger');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+            
+            const savedClear = localStorage.getItem('neomessenger_clear');
+            if (savedClear) {
+                clearUsed = JSON.parse(savedClear);
+            }
+            
+            // Загрузка темы
+            const savedTheme = localStorage.getItem('neomessenger_theme');
+            if (savedTheme) {
+                setTheme(savedTheme);
+            }
+        }
+
+        // СОХРАНЕНИЕ ДАННЫХ
+        function saveData() {
+            localStorage.setItem('neomessenger', JSON.stringify(appData));
+            localStorage.setItem('neomessenger_clear', JSON.stringify(clearUsed));
+        }
+
+        // ЗАГРУЗКА ПРИ СТАРТЕ
+        loadData();
+
+        // ТЕМЫ
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.className = theme + '-theme';
+            localStorage.setItem('neomessenger_theme', theme);
+            updateThemeButtons();
+        }
+
+        function changeTheme(theme) {
+            setTheme(theme);
+            toggleSettings();
+        }
+
+        function updateThemeButtons() {
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if (btn.textContent.includes('ТЁМНАЯ') && currentTheme === 'dark') btn.classList.add('active');
+                if (btn.textContent.includes('СВЕТЛАЯ') && currentTheme === 'light') btn.classList.add('active');
+                if (btn.textContent.includes('NEO ТЁМНАЯ') && currentTheme === 'neo-dark') btn.classList.add('active');
+            });
+        }
+
+        // АВТОРИЗАЦИЯ
+        function login() {
+            const username = document.getElementById('loginInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            if (!username || !password) {
+                alert('Введите логин и пароль!');
+                return;
+            }
+
+            const user = appData.users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                
+                // Добавляем пользователя в Neo Bot если его там нет
+                const neoChat = appData.chats.find(c => c.id === 'neo');
+                if (neoChat && !neoChat.participants.includes(user.id)) {
+                    neoChat.participants.push(user.id);
+                }
+                
+                showMainApp();
+                
+                // Записываем вход в Neo Bot
+                addNeoMessage(`🔐 ${user.name} вошел в систему`);
+            } else {
+                alert('Неверный логин или пароль!');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regNameInput').value;
+            const username = document.getElementById('regLoginInput').value;
+            const password = document.getElementById('regPasswordInput').value;
+            const moderatorKey = document.getElementById('moderatorKeyInput').value;
+
+            if (!name || !username || !password) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            if (appData.users.find(u => u.username === username)) {
+                alert('Логин занят!');
+                return;
+            }
+
+            let role = 'user';
+            if (moderatorKey) {
+                if (moderatorKey === MODERATOR_KEY) {
+                    role = 'moderator';
+                } else if (moderatorKey === ADMIN_KEY) {
+                    role = 'admin';
+                } else {
+                    alert('Неверный ключ модератора!');
+                    return;
+                }
+            }
+
+            const newUser = {
+                id: 'user_' + Date.now(),
+                username: username,
+                password: password,
+                name: name,
+                avatar: '👤',
+                avatarImage: null,
+                role: role
+            };
+
+            appData.users.push(newUser);
+            
+            // Добавляем в общие чаты и Neo Bot
+            appData.chats.forEach(chat => {
+                if ((chat.type === 'group' && chat.isPublic) || chat.id === 'neo') {
+                    chat.participants.push(newUser.id);
+                }
+            });
+            
+            saveData();
+            
+            // Записываем регистрацию в Neo Bot
+            addNeoMessage(`🎉 Новый пользователь: ${name} (@${username})`);
+            
+            alert('Аккаунт создан! Теперь войдите.');
+            showLogin();
+        }
+
+        function showLogin() {
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function showRegister() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.remove('hidden');
+            document.getElementById('regNameInput').value = '';
+            document.getElementById('regLoginInput').value = '';
+            document.getElementById('regPasswordInput').value = '';
+            document.getElementById('moderatorKeyInput').value = '';
+        }
+
+        // ОСНОВНОЙ ИНТЕРФЕЙС
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+            
+            updateUserInfo();
+            loadChatsList();
+            updateThemeButtons();
+            
+            // Показываем панель модератора если нужно
+            if (currentUser.role === 'moderator' || currentUser.role === 'admin') {
+                document.getElementById('moderatorPanel').classList.remove('hidden');
+                
+                // Добавляем в поддержку если его там нет
+                const supportChat = appData.chats.find(c => c.id === 'support');
+                if (supportChat && !supportChat.participants.includes(currentUser.id)) {
+                    supportChat.participants.push(currentUser.id);
+                    saveData();
+                }
+            }
+
+            // Настраиваем загрузку аватара
+            setupAvatarUpload();
+        }
+
+        function updateUserInfo() {
+            if (!currentUser) return;
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('settingsUserName').textContent = currentUser.name.toUpperCase();
+            document.getElementById('settingsNameInput').value = currentUser.name;
+            document.getElementById('settingsUsernameInput').value = currentUser.username;
+            
+            let roleText = 'пользователь';
+            if (currentUser.role === 'moderator') roleText = 'модератор';
+            if (currentUser.role === 'admin') roleText = 'администратор';
+            document.getElementById('userRole').textContent = roleText;
+            
+            // Обновляем аватар
+            updateAvatarDisplay();
+        }
+
+        function updateAvatarDisplay() {
+            const userAvatar = document.getElementById('userAvatar');
+            const settingsAvatar = document.getElementById('settingsAvatar');
+            
+            if (currentUser.avatarImage) {
+                userAvatar.style.backgroundImage = `url(${currentUser.avatarImage})`;
+                userAvatar.textContent = '';
+                settingsAvatar.style.backgroundImage = `url(${currentUser.avatarImage})`;
+                settingsAvatar.textContent = '';
+            } else {
+                userAvatar.style.backgroundImage = 'none';
+                userAvatar.textContent = currentUser.avatar;
+                settingsAvatar.style.backgroundImage = 'none';
+                settingsAvatar.textContent = currentUser.avatar;
+            }
+        }
+
+        function setupAvatarUpload() {
+            const fileInput = document.getElementById('avatarUpload');
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        currentUser.avatarImage = e.target.result;
+                        saveData();
+                        updateAvatarDisplay();
+                        alert('Аватар успешно загружен!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+        }
+
+        function uploadAvatar() {
+            // Функция вызывается при изменении файлового инпута
+            // Вся логика уже в setupAvatarUpload
+        }
+
+        function generateRandomAvatar() {
+            const emojis = ['😀', '😎', '🤠', '👻', '🐱', '🦊', '🐶', '🦁', '🐼', '🐯', '🐨', '🐹'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            currentUser.avatar = randomEmoji;
+            currentUser.avatarImage = null;
+            saveData();
+            updateAvatarDisplay();
+            alert('Случайный аватар установлен!');
+        }
+
+        function loadChatsList() {
+            const chatsList = document.getElementById('chatsList');
+            chatsList.innerHTML = '';
+
+            const userChats = appData.chats.filter(chat => 
+                chat.participants.includes(currentUser.id)
+            );
+
+            if (userChats.length === 0) {
+                chatsList.innerHTML = '<div class="message-system">НЕТ ЧАТОВ</div>';
+                return;
+            }
+
+            userChats.forEach(chat => {
+                const lastMessage = appData.messages[chat.id] ? 
+                    appData.messages[chat.id][appData.messages[chat.id].length - 1] : null;
+
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item ${currentChat === chat.id ? 'active' : ''}`;
+                chatItem.onclick = () => openChat(chat.id);
+                
+                chatItem.innerHTML = `
+                    <div class="chat-avatar">${chat.avatar}</div>
+                    <div class="chat-info">
+                        <div class="chat-name">${chat.name}</div>
+                        <div class="chat-last-message">${lastMessage ? lastMessage.text : 'Нет сообщений'}</div>
+                    </div>
+                `;
+                
+                chatsList.appendChild(chatItem);
+            });
+        }
+
+        function openChat(chatId) {
+            currentChat = chatId;
+            const chat = appData.chats.find(c => c.id === chatId);
+            
+            document.getElementById('chatTitle').textContent = chat.name.toUpperCase();
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            
+            loadMessages();
+            loadChatsList();
+        }
+
+        function loadMessages() {
+            const container = document.getElementById('messagesContainer');
+            const messages = appData.messages[currentChat] || [];
+            
+            container.innerHTML = '';
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<div class="message-system">НЕТ СООБЩЕНИЙ</div>';
+                return;
+            }
+
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                const isOwn = msg.sender === currentUser.id;
+                const isSystem = msg.sender === 'system';
+                const isBot = msg.sender === 'bot';
+                
+                messageDiv.className = `message ${isOwn ? 'own' : ''}`;
+                
+                if (isSystem) {
+                    messageDiv.innerHTML = `<div class="message-system">${msg.text}</div>`;
+                } else if (isBot) {
+                    const botClass = msg.botType === 'neo' ? 'neo-bot-message' : 'support-bot-message';
+                    messageDiv.innerHTML = `
+                        <div class="message-content ${botClass}">
+                            <div style="font-weight: bold; margin-bottom: 5px;">${msg.botType === 'neo' ? '🤖 NEO BOT' : '🛠️ ПОДДЕРЖКА'}</div>
+                            <div style="white-space: pre-line;">${msg.text}</div>
+                            <div style="font-size: 12px; color: #666; margin-top: 5px;">${msg.timestamp}</div>
+                        </div>
+                    `;
+                } else {
+                    const sender = appData.users.find(u => u.id === msg.sender);
+                    messageDiv.innerHTML = `
+                        <div class="message-content">
+                            <div style="font-weight: bold; margin-bottom: 5px; color: #0088cc;">${sender?.name || 'Unknown'}</div>
+                            <div>${msg.text}</div>
+                            <div style="font-size: 12px; color: #666; margin-top: 5px;">${msg.timestamp}</div>
+                        </div>
+                    `;
+                }
+                
+                container.appendChild(messageDiv);
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text || !currentChat) return;
+
+            // Обработка команд в поддержке
+            if (currentChat === 'support' && (currentUser.role === 'moderator' || currentUser.role === 'admin')) {
+                if (text.startsWith('/')) {
+                    handleSupportCommand(text);
+                    input.value = '';
+                    return;
+                }
+            }
+
+            const message = {
+                id: Date.now().toString(),
+                sender: currentUser.id,
+                text: text,
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            if (!appData.messages[currentChat]) {
+                appData.messages[currentChat] = [];
+            }
+
+            appData.messages[currentChat].push(message);
+            input.value = '';
+            
+            saveData();
+            loadMessages();
+            loadChatsList();
+        }
+
+        function handleSupportCommand(command) {
+            const args = command.split(' ');
+            const cmd = args[0].toLowerCase();
+
+            switch(cmd) {
+                case '/help':
+                    addSupportMessage(`Доступные команды:\n/help - показать это сообщение\n/clear - сбросить все данные (можно использовать 1 раз)`);
+                    break;
+                    
+                case '/clear':
+                    if (!clearUsed) {
+                        if (confirm('ВНИМАНИЕ! Это сбросит ВСЕ данные. Продолжить?')) {
+                            localStorage.clear();
+                            clearUsed = true;
+                            saveData();
+                            addSupportMessage('✅ Данные сброшены. Страница будет перезагружена.');
+                            setTimeout(() => location.reload(), 2000);
+                        }
+                    } else {
+                        addSupportMessage('❌ Команда /clear уже была использована!');
+                    }
+                    break;
+                    
+                default:
+                    addSupportMessage(`❌ Неизвестная команда: ${cmd}\nИспользуйте /help для списка команд`);
+            }
+        }
+
+        function addSupportMessage(text) {
+            if (!appData.messages['support']) {
+                appData.messages['support'] = [];
+            }
+
+            const message = {
+                id: Date.now().toString(),
+                sender: 'bot',
+                text: text,
+                timestamp: new Date().toLocaleTimeString(),
+                botType: 'support'
+            };
+
+            appData.messages['support'].push(message);
+            saveData();
+            
+            if (currentChat === 'support') {
+                loadMessages();
+            }
+        }
+
+        function addNeoMessage(text) {
+            if (!appData.messages['neo']) {
+                appData.messages['neo'] = [];
+            }
+
+            const message = {
+                id: Date.now().toString(),
+                sender: 'bot',
+                text: text,
+                timestamp: new Date().toLocaleTimeString(),
+                botType: 'neo'
+            };
+
+            appData.messages['neo'].push(message);
+            saveData();
+            
+            if (currentChat === 'neo') {
+                loadMessages();
+            }
+        }
+
+        // ПОИСК
+        function searchContacts() {
+            const query = document.getElementById('searchContacts').value.toLowerCase();
+            const chatsList = document.getElementById('chatsList');
+            
+            if (!query) {
+                loadChatsList();
+                return;
+            }
+
+            const filteredChats = appData.chats.filter(chat => 
+                chat.participants.includes(currentUser.id) &&
+                chat.name.toLowerCase().includes(query)
+            );
+
+            chatsList.innerHTML = '';
+
+            if (filteredChats.length === 0) {
+                // Показываем пользователей
+                const filteredUsers = appData.users.filter(user => 
+                    user.id !== currentUser.id &&
+                    (user.name.toLowerCase().includes(query) || user.username.toLowerCase().includes(query))
+                );
+
+                if (filteredUsers.length === 0) {
+                    chatsList.innerHTML = '<div class="message-system">НИЧЕГО НЕ НАЙДЕНО</div>';
+                    return;
+                }
+
+                filteredUsers.forEach(user => {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'chat-item';
+                    userItem.onclick = () => createPrivateChat(user);
+                    
+                    userItem.innerHTML = `
+                        <div class="chat-avatar">${user.avatar}</div>
+                        <div class="chat-info">
+                            <div class="chat-name">${user.name}</div>
+                            <div class="chat-last-message">@${user.username}</div>
+                        </div>
+                    `;
+                    
+                    chatsList.appendChild(userItem);
+                });
+            } else {
+                filteredChats.forEach(chat => {
+                    const lastMessage = appData.messages[chat.id] ? 
+                        appData.messages[chat.id][appData.messages[chat.id].length - 1] : null;
+
+                    const chatItem = document.createElement('div');
+                    chatItem.className = `chat-item ${currentChat === chat.id ? 'active' : ''}`;
+                    chatItem.onclick = () => openChat(chat.id);
+                    
+                    chatItem.innerHTML = `
+                        <div class="chat-avatar">${chat.avatar}</div>
+                        <div class="chat-info">
+                            <div class="chat-name">${chat.name}</div>
+                            <div class="chat-last-message">${lastMessage ? lastMessage.text : 'Нет сообщений'}</div>
+                        </div>
+                    `;
+                    
+                    chatsList.appendChild(chatItem);
+                });
+            }
+        }
+
+        // МЕНЮ НАСТРОЕК
+        function toggleSettings() {
+            const menu = document.getElementById('settingsMenu');
+            const overlay = document.getElementById('settingsOverlay');
+            
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                overlay.classList.remove('open');
+            } else {
+                // Обновляем данные перед открытием
+                updateUserInfo();
+                updateThemeButtons();
+                
+                menu.classList.add('open');
+                overlay.classList.add('open');
+            }
+        }
+
+        function saveSettings() {
+            const name = document.getElementById('settingsNameInput').value;
+            const username = document.getElementById('settingsUsernameInput').value;
+            const password = document.getElementById('settingsPasswordInput').value;
+
+            let changed = false;
+
+            if (name && name !== currentUser.name) {
+                currentUser.name = name;
+                changed = true;
+            }
+
+            if (username && username !== currentUser.username) {
+                if (appData.users.find(u => u.username === username && u.id !== currentUser.id)) {
+                    alert('Этот логин уже занят!');
+                    return;
+                }
+                currentUser.username = username;
+                changed = true;
+            }
+
+            if (password) {
+                currentUser.password = password;
+                changed = true;
+            }
+
+            if (changed) {
+                saveData();
+                updateUserInfo();
+                loadChatsList();
+                alert('Настройки сохранены!');
+                toggleSettings();
+            } else {
+                alert('Нет изменений для сохранения!');
+            }
+        }
+
+        function logout() {
+            if (currentUser) {
+                addNeoMessage(`🚪 ${currentUser.name} вышел из системы`);
+            }
+            currentUser = null;
+            toggleSettings();
+            document.getElementById('mainPage').classList.add('hidden');
+            showLogin();
+        }
+
+        // СОЗДАНИЕ ЧАТОВ
+        function showCreateChatModal() {
+            showModal('createChatModal');
+        }
+
+        function showCreatePrivateChat() {
+            hideModal('createChatModal');
+            showModal('privateChatModal');
+            searchUsers();
+        }
+
+        function showCreateGroup() {
+            hideModal('createChatModal');
+            showModal('createGroupModal');
+            selectedUsers = [];
+            searchUsersForGroup();
+        }
+
+        function showCreateChannel() {
+            hideModal('createChatModal');
+            showModal('createChannelModal');
+        }
+
+        function searchUsers() {
+            const query = document.getElementById('searchUserInput').value.toLowerCase();
+            const results = document.getElementById('userSearchResults');
+            results.innerHTML = '';
+
+            const otherUsers = appData.users.filter(user => 
+                user.id !== currentUser.id && 
+                (user.name.toLowerCase().includes(query) || user.username.toLowerCase().includes(query))
+            );
+
+            if (otherUsers.length === 0) {
+                results.innerHTML = '<div class="message-system">ПОЛЬЗОВАТЕЛИ НЕ НАЙДЕНЫ</div>';
+                return;
+            }
+
+            otherUsers.forEach(user => {
+                const contactItem = document.createElement('div');
+                contactItem.className = 'contact-item';
+                contactItem.onclick = () => createPrivateChat(user);
+                contactItem.innerHTML = `
+                    <div class="chat-avatar">${user.avatar}</div>
+                    <div>
+                        <div style="font-weight: bold;">${user.name}</div>
+                        <div style="color: #888; font-size: 14px;">@${user.username}</div>
+                    </div>
+                `;
+                results.appendChild(contactItem);
+            });
+        }
+
+        function searchUsersForGroup() {
+            const query = document.getElementById('groupSearchInput').value.toLowerCase();
+            const list = document.getElementById('groupUserList');
+            list.innerHTML = '';
+
+            const otherUsers = appData.users.filter(user => 
+                user.id !== currentUser.id && 
+                (user.name.toLowerCase().includes(query) || user.username.toLowerCase().includes(query))
+            );
+
+            if (otherUsers.length === 0) {
+                list.innerHTML = '<div class="message-system">НЕТ ДРУГИХ ПОЛЬЗОВАТЕЛЕЙ</div>';
+                return;
+            }
+
+            otherUsers.forEach(user => {
+                const isSelected = selectedUsers.includes(user.id);
+                const item = document.createElement('div');
+                item.className = 'checkbox-item';
+                item.onclick = () => toggleUserSelection(user.id);
+                item.innerHTML = `
+                    <div class="checkbox ${isSelected ? 'checked' : ''}"></div>
+                    <div class="chat-avatar">${user.avatar}</div>
+                    <div>
+                        <div style="font-weight: bold;">${user.name}</div>
+                        <div style="color: #888; font-size: 14px;">@${user.username}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function toggleUserSelection(userId) {
+            if (selectedUsers.includes(userId)) {
+                selectedUsers = selectedUsers.filter(id => id !== userId);
+            } else {
+                selectedUsers.push(userId);
+            }
+            searchUsersForGroup();
+        }
+
+        function createPrivateChat(user) {
+            const chatId = `private_${[currentUser.id, user.id].sort().join('_')}`;
+            
+            if (!appData.chats.find(c => c.id === chatId)) {
+                const chat = {
+                    id: chatId,
+                    name: user.name,
+                    type: 'private',
+                    participants: [currentUser.id, user.id],
+                    avatar: user.avatar,
+                    createdBy: currentUser.id
+                };
+                appData.chats.push(chat);
+                saveData();
+                
+                addNeoMessage(`💬 ${currentUser.name} создал личный чат с ${user.name}`);
+            }
+            
+            hideModal('privateChatModal');
+            openChat(chatId);
+            loadChatsList();
+        }
+
+        function createGroup() {
+            const name = document.getElementById('groupNameInput').value;
+            const username = document.getElementById('groupUsernameInput').value;
+
+            if (!name) {
+                alert('Введите название группы!');
+                return;
+            }
+
+            if (selectedUsers.length === 0) {
+                alert('Добавьте хотя бы одного участника!');
+                return;
+            }
+
+            const chatId = 'group_' + Date.now();
+            const participants = [currentUser.id, ...selectedUsers];
+
+            const chat = {
+                id: chatId,
+                name: name,
+                username: username,
+                type: 'group',
+                participants: participants,
+                avatar: '👥',
+                createdBy: currentUser.id
+            };
+
+            appData.chats.push(chat);
+            saveData();
+            
+            addNeoMessage(`👥 ${currentUser.name} создал группу "${name}"`);
+            
+            hideModal('createGroupModal');
+            openChat(chatId);
+            loadChatsList();
+        }
+
+        function createChannel() {
+            const name = document.getElementById('channelNameInput').value;
+            const username = document.getElementById('channelUsernameInput').value;
+            const description = document.getElementById('channelDescriptionInput').value;
+
+            if (!name) {
+                alert('Введите название канала!');
+                return;
+            }
+
+            const chatId = 'channel_' + Date.now();
+
+            const chat = {
+                id: chatId,
+                name: name,
+                username: username,
+                description: description,
+                type: 'channel',
+                participants: [currentUser.id],
+                avatar: '📢',
+                createdBy: currentUser.id
+            };
+
+            appData.chats.push(chat);
+            saveData();
+            
+            addNeoMessage(`📢 ${currentUser.name} создал канал "${name}"`);
+            
+            hideModal('createChannelModal');
+            openChat(chatId);
+            loadChatsList();
+        }
+
+        // МОДЕРАЦИЯ
+        function showReports() {
+            alert('Функционал жалоб в разработке');
+        }
+
+        function showUsersManagement() {
+            alert('Управление пользователями в разработке');
+        }
+
+        // УТИЛИТЫ
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showChatInfo() {
+            if (!currentChat) return;
+            
+            const chat = appData.chats.find(c => c.id === currentChat);
+            let info = `💬 ИНФОРМАЦИЯ О ЧАТЕ:\n\nНазвание: ${chat.name}\nТип: `;
+            
+            if (chat.type === 'private') {
+                info += 'Личный чат';
+                const otherUser = appData.users.find(u => u.id === chat.participants.find(id => id !== currentUser.id));
+                info += `\nСобеседник: ${otherUser?.name || 'Неизвестно'}`;
+            } else if (chat.type === 'group') {
+                info += `Группа\nУчастников: ${chat.participants.length}`;
+                if (chat.username) info += `\nЮзернейм: @${chat.username}`;
+            } else if (chat.type === 'channel') {
+                info += `Канал\nПодписчиков: ${chat.participants.length}`;
+                if (chat.username) info += `\nЮзернейм: @${chat.username}`;
+                if (chat.description) info += `\nОписание: ${chat.description}`;
+            } else if (chat.type === 'bot') {
+                info += `Бот\nТип: ${chat.botType === 'support' ? 'Поддержка' : 'Neo Bot'}`;
+            }
+            
+            alert(info);
+        }
+
+        // ОБРАБОТЧИКИ СОБЫТИЙ
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+
+        document.getElementById('regPasswordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') register();
+        });
+
+        // Автозагрузка
+        window.addEventListener('load', function() {
+            console.log('Neo Messenger loaded');
+            updateThemeButtons();
+        });
+    </script>
+</body>
+</html>
